@@ -2,9 +2,30 @@
 ## Smart Agentic Knowledgebase for Philippine agricultural policies and frameworks
 
 - A simple knowledge base of 68 FAOLEX documents (around 10-100 pages each) on agricultural policies and frameworks connected to a Langchain agent
+
+## Details
 - The agent is able to search the knowledgebase via lexical search and semantic search, as well as read whole documents if needed.
+- Retrieved chunks/documents provenance list for sources of the LLM's answer
+- Decisions model to estimate for faithfulness of the LLM answer to the retrieved chunks
+
 
 ![](images/screenshot.png)
+
+## Metrics
+|         | Raw RAG | With reranking |
+|---------|---------|----------------|
+| nDCG@10 | 0.78    | 0.83           |
+---
+
+![](images/doc_preview.png)
+*Sample pages of documents in the knowledge base*
+
+## Setup:
+Create `.env` based on `.env.example`, fill in the variables. Any OpenAI-compatible endpoint is good.
+
+Personally, I used OpenRouter for the LLM, [EmbeddingGemma 2](https://huggingface.co/google/embeddinggemma-2), [Qwen3-Reranker](https://huggingface.co/Qwen/Qwen3-Reranker-0.6B), and OpenAI's decisions API. 
+
+I recommend `uv` for the project manager and running it.
 
 ## Running:
 
@@ -30,3 +51,4 @@ uv run streamlit run frontend/app.py
 ```
 
 Access at `http://localhost:8501/`.
+
