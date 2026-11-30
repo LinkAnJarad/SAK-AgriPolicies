@@ -58,6 +58,9 @@ uv run streamlit run frontend/app.py
 
 Access at `http://localhost:8501/`.
 
+
+---
+
 ### AI-assisted parts:
 
 A large majority of this codebase is human-written. AI-assisted parts are:

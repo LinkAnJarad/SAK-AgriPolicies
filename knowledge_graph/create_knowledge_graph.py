@@ -102,7 +102,7 @@ pos = nx.spring_layout(knowledge_graph_pruned, seed=42)
 edge_labels = nx.get_edge_attributes(knowledge_graph_pruned, "weight")
 node_sizes = [knowledge_graph_pruned.nodes[n]["weight"] * 200 for n in knowledge_graph_pruned.nodes()]
 # node_sizes = [d * 50 for _, d in knowledge_graph_pruned.degree()]
-edge_widths = [knowledge_graph_pruned.edges[u, v]["weight"]**1.5 * 0.01 for u, v in knowledge_graph_pruned.edges()]
+edge_widths = [knowledge_graph_pruned.edges[u, v]["weight"]**1.5 * 0.02 for u, v in knowledge_graph_pruned.edges()]
 
 wrapped_labels = {
     node: textwrap.fill(str(node), width=20)
