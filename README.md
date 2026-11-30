@@ -3,15 +3,18 @@
 
 - A simple knowledge base of 68 FAOLEX documents (around 10-100 pages each) on agricultural policies and frameworks connected to a Langchain agent
 
+
 ## Details
 - The agent is able to search the knowledgebase via lexical search and semantic search, as well as read whole documents if needed.
 - Retrieved chunks/documents provenance list for sources of the LLM's answer
 - Decisions model to estimate for faithfulness of the LLM answer to the retrieved chunks
+- Stack: Langchain, FastAPI, Streamlit
+
 
 
 ![](images/screenshot.png)
 
-## Metrics
+## Metrics (on 15 question set)
 |         | Raw RAG | With reranking |
 |---------|---------|----------------|
 | nDCG@10 | 0.78    | 0.83           |

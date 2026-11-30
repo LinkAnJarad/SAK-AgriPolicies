@@ -3,10 +3,17 @@ import pickle as pkl
 from langchain_core.messages import ToolMessage, AIMessage
 import json
 import requests
+from langchain_core.documents import Document
+from langchain_chroma import Chroma
+from langchain_openai import OpenAIEmbeddings
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
 
 # agent = Agent()
 
-prompt = """Hello! Are there any PH policies for modernizing fisheries through research?"""
+# prompt = """Hello! Are there any PH policies for modernizing fisheries through research?"""
 # messages = agent.call_agent(prompt)
 
 # print(messages)
@@ -21,48 +28,67 @@ prompt = """Hello! Are there any PH policies for modernizing fisheries through r
 # with open('msg.pkl', 'rb') as f:
 #     messages = pkl.load(f)
 
-# from agent.agent_tools import rerank
+from gliner2 import AutoExtractor
+from tqdm import tqdm
 
-# provenance_list = []
+print("Loading NER extractor...")
+ner_extractor = AutoExtractor.from_pretrained(
+    "fastino/gliner2.5-multi-v1",
+    map_location="cuda",   
+    quantize=True
+)
 
-# for msg in messages:
-#     if isinstance(msg, ToolMessage):
-#         content = json.loads(msg.content)
-#         for r in content:
-#             provenance_list.append(r)
-
-# reranked_list = rerank(prompt, [d["chunk_content"] for d in provenance_list])
-# sorted_provenance_indices = list(range(len(provenance_list)))
-# sorted_provenance_indices = [i for i, d in sorted(zip(sorted_provenance_indices, reranked_list), key=lambda pair: pair[1][1], reverse=True)]
-
-
-# reranked_provenance = [(provenance_list[i], reranked_list[i][1]) for i in sorted_provenance_indices]
-
-# seen_chunks = [] # replace with chunk_id
-# dedup_provenance_ranked = []
-
-# for d, score in reranked_provenance:
-#     if d["chunk_content"] not in seen_chunks:
-#         seen_chunks.append(d["chunk_content"])
-#         dedup_provenance_ranked.append((d, score))
-
-# print(len(reranked_provenance))
-# print(len(dedup_provenance_ranked))
-
-# print(dedup_provenance_ranked[:5])
-# # print(len([m for m in messages if isinstance(m, ToolMessage)]))
-
-
-
-
-
-{
-  "model": "gpt-6-luna",
-  "input": "Mochi is curled up in a sunny spot, purring softly and kneading a blanket. Her ears are relaxed and her eyes are half closed.",
-  "questions": [
-    {
-      "type": "predicate",
-      "instructions": "Mochi the cat is relaxed and comfortable."
-    }
-  ]
+ENTITY_SCHEMA = { # move to config.py
+    "LegalInstrument": "laws, executive orders, administrative orders, decrees, and joint orders. Capture title, number, date, and issuing body as properties",
+    "Provision": "a section or requirement that states a rule, duty, eligibility condition, or deadline. Link it to its source instrument so answers can be traced to a specific passage.",
+    "OrganizationOrAuthority": "agencies, persons with authority, and local bodies such as DENR, DAR, DA, BFAR, NCIP, LGUs, and CENROs",
+    "PlanOrProgram": "strategies and initiatives such as the National Irrigation Master Plan, National Drought Plan, and CBFM Strategic Plan.",
+    "AgreementOrTenureInstrument": "instruments that grant or govern rights to use or manage land, such as SFLMA.",
+    "LandOrNaturalResource": "land categories and resources such as forest land, agricultural land, peatland, protected areas, and ancestral domains.",
+    "StakeholderGroup": "people affected by or participating in policies, such as farmers, Indigenous Cultural Communities, CBFM organizations, and fisherfolk.",
+    "ActivityOrPractice": "actions the policies regulate or promote, such as land conversion, bamboo harvesting, irrigation development, and biodiversity-friendly farming."
 }
+ENTITY_CONF_THRESHOLD = 0.8  # move to config.py
+
+
+with open("doc_cache/docs.pkl", 'rb') as doc_cache_file:
+	docs = pkl.load(doc_cache_file)
+
+extracted_entities = []
+
+for doc in tqdm(docs[:3]):
+	text = doc.page_content
+	results = ner_extractor.extract_entities(
+		text,
+		ENTITY_SCHEMA,
+		include_confidence=True,
+	)
+	results = results["entities"]
+
+	entity_list = []
+	entity_dict = dict()
+
+	for entity_type in results:
+		for entity in results[entity_type]:
+
+			text = entity["text"].strip().lower()
+			if entity["confidence"] >= ENTITY_CONF_THRESHOLD:
+				entity_list.append(text)
+
+				if entity_type not in entity_dict:
+					entity_dict[entity_type] = []
+				entity_dict[entity_type].append(text)
+
+	extracted_entities.append(
+		{
+			"entity_list": entity_list,
+			"entity_dict": entity_dict
+		}
+	)
+
+	
+
+print(extracted_entities)
+
+
+

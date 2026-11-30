@@ -70,8 +70,8 @@ vectorstore = Chroma.from_documents(
 )
 
 DOC_CACHE = Path('doc_cache/docs.pkl')
-if not DOC_CACHE.exists():
-    with open(DOC_CACHE, "wb") as doc_cache_file:
-        pickle.dump(docs, doc_cache_file)
+
+with open(DOC_CACHE, "wb") as doc_cache_file:
+    pickle.dump(docs, doc_cache_file)
 
 
