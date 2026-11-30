@@ -59,6 +59,8 @@ uv run streamlit run frontend/app.py
 Access at `http://localhost:8501/`.
 
 ### AI-assisted parts:
+
+A large majority of this codebase is human-written. AI-assisted parts are:
 - `knowledge_graph/entity_equivalents.json`
 - `evaluation/benchmark.csv`
 - knowledge graph plt rendering code in `knowledge_graph/create_knowledge_graph.py`
