@@ -3,16 +3,19 @@
 
 - A simple knowledge base of 68 FAOLEX documents (around 10-100 pages each) on agricultural policies and frameworks connected to a Langchain agent
 
+![](images/screenshot.png)
+
 
 ## Details
 - The agent is able to search the knowledgebase via lexical search and semantic search, as well as read whole documents if needed.
 - Retrieved chunks/documents provenance list for sources of the LLM's answer
 - Decisions model to estimate for faithfulness of the LLM answer to the retrieved chunks
 - Stack: Langchain, FastAPI, Streamlit
+- Bonus: knowledge graph visualization below; to be added in streamlit UI
+
+![](knowledge_graph/knowledge_graph.png)
 
 
-
-![](images/screenshot.png)
 
 ## Metrics (on 15 question set)
 |         | Raw RAG | With reranking |
@@ -55,3 +58,7 @@ uv run streamlit run frontend/app.py
 
 Access at `http://localhost:8501/`.
 
+### AI-assisted parts:
+- `knowledge_graph/entity_equivalents.json`
+- `evaluation/benchmark.csv`
+- knowledge graph plt rendering code in `knowledge_graph/create_knowledge_graph.py`

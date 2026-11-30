@@ -102,15 +102,15 @@ pos = nx.spring_layout(knowledge_graph_pruned, seed=42)
 edge_labels = nx.get_edge_attributes(knowledge_graph_pruned, "weight")
 node_sizes = [knowledge_graph_pruned.nodes[n]["weight"] * 200 for n in knowledge_graph_pruned.nodes()]
 # node_sizes = [d * 50 for _, d in knowledge_graph_pruned.degree()]
-edge_widths = [knowledge_graph_pruned.edges[u, v]["weight"] * 0.1 for u, v in knowledge_graph_pruned.edges()]
+edge_widths = [knowledge_graph_pruned.edges[u, v]["weight"]**1.5 * 0.01 for u, v in knowledge_graph_pruned.edges()]
 
 wrapped_labels = {
     node: textwrap.fill(str(node), width=20)
     for node in knowledge_graph_pruned.nodes()
 }
 
-fig, ax = plt.subplots(figsize=(24, 19), facecolor="#0F172A")
-ax.set_facecolor("#0F172A")
+fig, ax = plt.subplots(figsize=(24, 19), facecolor="#000000")
+ax.set_facecolor("#000000")
 
 nx.draw(
     knowledge_graph_pruned,
@@ -123,17 +123,18 @@ nx.draw(
     edge_color = "#FFFFFF"
 )
 
+
 nx.draw_networkx_labels(
     knowledge_graph_pruned,
     pos,
     ax = ax,
     labels = wrapped_labels,
     font_color = "navy",
-    font_size = 8,
+    font_size = 5,
     bbox = dict(facecolor="white", edgecolor="none", pad=1.5, alpha=0.8),
 )
 
 # nx.draw_networkx_edge_labels(knowledge_graph_pruned, pos, edge_labels=edge_labels)
 
 plt.tight_layout()
-plt.savefig("knowledge_graph/knowledge_graph.png", dpi=500, facecolor=fig.get_facecolor(), bbox_inches="tight")
+plt.savefig("knowledge_graph/knowledge_graph.png", dpi=500, facecolor="#000000", bbox_inches="tight")
