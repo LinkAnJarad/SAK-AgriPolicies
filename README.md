@@ -13,7 +13,7 @@
 - Stack: Langchain, FastAPI, Streamlit
 - Bonus: knowledge graph visualization in streamlit UI
 
-![](knowledge graph/knowledge_graph.png)
+![](knowledge_graph/knowledge_graph.png)
 *Pruned knowledge graph of entities with degree >= 150*
 
 
