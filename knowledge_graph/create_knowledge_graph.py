@@ -5,6 +5,7 @@ import matplotlib.pyplot as plt
 from tqdm import tqdm
 import numpy as np
 import textwrap
+import pickle as pkl
 
 with open("knowledge_graph/entities_mapped_canonicalized.json", "r", encoding="utf-8") as f:
     entities_mapped_canonicalized = json.load(f)
@@ -138,3 +139,9 @@ nx.draw_networkx_labels(
 
 plt.tight_layout()
 plt.savefig("knowledge_graph/knowledge_graph.png", dpi=500, facecolor="#000000", bbox_inches="tight")
+
+with open("knowledge_graph/knowledge_graph_pruned.pkl", "wb") as f:
+    pkl.dump(knowledge_graph_pruned, f)
+
+with open("knowledge_graph/knowledge_graph.pkl", "wb") as f:
+    pkl.dump(knowledge_graph, f)

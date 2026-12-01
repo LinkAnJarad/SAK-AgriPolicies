@@ -30,6 +30,7 @@ dependencies = [
     "gliner2[local]>=2.2.0",
     "networkx[default]>=3.7",
     "rapidfuzz>=3.14.6",
+    "plotly>=7.2.0",
 ]
 
 [[tool.uv.index]]

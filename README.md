@@ -11,10 +11,10 @@
 - Retrieved chunks/documents provenance list for sources of the LLM's answer
 - Decisions model to estimate for faithfulness of the LLM answer to the retrieved chunks
 - Stack: Langchain, FastAPI, Streamlit
-- Bonus: knowledge graph visualization below; to be added in streamlit UI
+- Bonus: knowledge graph visualization in streamlit UI
 
-![](knowledge_graph/knowledge_graph.png)
-
+![](knowledge graph/knowledge_graph.png)
+*Pruned knowledge graph of entities with degree >= 150*
 
 
 ## Metrics (on 15 question set)
@@ -58,6 +58,8 @@ uv run streamlit run frontend/app.py
 
 Access at `http://localhost:8501/`.
 
+## Knowledge graph details:
+For each text chunk chunked by Docling, I extracted entities via [GLiNER-2.5](https://huggingface.co/fastino/gliner2.5-multi-v1), normalized and mapped common acronyms and aliases via `rapidfuzz`, then canonicalized any other entities via TF-IDF vector similarity, which was suprisingly effective.
 
 ---
 
@@ -66,4 +68,5 @@ Access at `http://localhost:8501/`.
 A large majority of this codebase is human-written. AI-assisted parts are:
 - `knowledge_graph/entity_equivalents.json`
 - `evaluation/benchmark.csv`
+- `frontend/kg_page.py`
 - knowledge graph plt rendering code in `knowledge_graph/create_knowledge_graph.py`
